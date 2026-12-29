@@ -1,0 +1,72 @@
+{
+  "as_of": "2026-12-30",
+  "keys": [
+    {
+      "name": "orders-master",
+      "protection_mode": "HSM",
+      "algorithm": "AES",
+      "length": 256,
+      "created": "2025-03-01",
+      "rotation_interval_days": 90,
+      "last_rotated": "2026-09-15",
+      "versions": 5,
+      "auto_rotation": true
+    },
+    {
+      "name": "archive-key",
+      "protection_mode": "SOFTWARE",
+      "algorithm": "AES",
+      "length": 256,
+      "created": "2025-06-10",
+      "rotation_interval_days": 0,
+      "last_rotated": null,
+      "versions": 1,
+      "auto_rotation": false
+    },
+    {
+      "name": "legacy-signing",
+      "protection_mode": "HSM",
+      "algorithm": "RSA",
+      "length": 2048,
+      "created": "2023-01-10",
+      "rotation_interval_days": 730,
+      "last_rotated": "2024-01-10",
+      "versions": 3,
+      "auto_rotation": true
+    },
+    {
+      "name": "reports-master",
+      "protection_mode": "HSM",
+      "algorithm": "AES",
+      "length": 256,
+      "created": "2024-02-01",
+      "rotation_interval_days": 180,
+      "last_rotated": "2026-12-01",
+      "versions": 14,
+      "auto_rotation": true
+    }
+  ],
+  "secrets": [
+    {
+      "name": "db-password",
+      "rotation_interval_days": 30,
+      "last_rotated": "2026-12-20",
+      "auto_rotation": true,
+      "consumers": ["checkout-api", "reporting-batch"]
+    },
+    {
+      "name": "smtp-password",
+      "rotation_interval_days": 90,
+      "last_rotated": "2026-11-01",
+      "auto_rotation": false,
+      "consumers": ["notifier"]
+    },
+    {
+      "name": "old-api-token",
+      "rotation_interval_days": 90,
+      "last_rotated": "2026-06-01",
+      "auto_rotation": true,
+      "consumers": []
+    }
+  ]
+}
